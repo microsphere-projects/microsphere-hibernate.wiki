@@ -1,6 +1,6 @@
-# microsphere-hibernate - API Documentation
+# Microsphere Hibernate ORM - API Documentation
 
-Welcome to the **microsphere-hibernate** wiki! This documentation is auto-generated from the project source code and provides detailed information about each Java component.
+Welcome to the **Microsphere Hibernate ORM** wiki! This documentation is auto-generated from the project source code and provides detailed information about each Java component.
 
 ## Project Information
 
@@ -10,6 +10,27 @@ Welcome to the **microsphere-hibernate** wiki! This documentation is auto-genera
 - **Repository:** [microsphere-projects/microsphere-hibernate](https://github.com/microsphere-projects/microsphere-hibernate)
 
 ## Modules
+
+### microsphere-hibernate-core
+
+**`io.microsphere.hibernate`**
+
+- 📦 [DelegatingInterceptor](io-microsphere-hibernate-DelegatingInterceptor) - Class - Since 1.0.0
+
+**`io.microsphere.hibernate.constants`**
+
+- 🔌 [PropertyConstants](io-microsphere-hibernate-constants-PropertyConstants) - Interface - Since 1.0.0
+
+### microsphere-hibernate-test
+
+**`io.microsphere.hibernate.test`**
+
+- 📦 [AbstractHibernateH2Test](io-microsphere-hibernate-test-AbstractHibernateH2Test) - Class - Since 1.0.0
+- 📦 [AbstractHibernateTest](io-microsphere-hibernate-test-AbstractHibernateTest) - Class - Since 1.0.0
+
+**`io.microsphere.hibernate.test.entity`**
+
+- 📦 [User](io-microsphere-hibernate-test-entity-User) - Class - Since 1.0.0
 
 ## Quick Links
 
