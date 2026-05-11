@@ -2,6 +2,7 @@
 
 **hibernate-core**
 
+- [CompositeInterceptor](io-microsphere-hibernate-CompositeInterceptor)
 - [DelegatingInterceptor](io-microsphere-hibernate-DelegatingInterceptor)
 - [PropertyConstants](io-microsphere-hibernate-constants-PropertyConstants)
 

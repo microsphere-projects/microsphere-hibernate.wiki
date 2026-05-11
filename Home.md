@@ -1,6 +1,6 @@
-# Microsphere Hibernate ORM - API Documentation
+# Microsphere Hibernate - API Documentation
 
-Welcome to the **Microsphere Hibernate ORM** wiki! This documentation is auto-generated from the project source code and provides detailed information about each Java component.
+Welcome to the **Microsphere Hibernate** wiki! This documentation is auto-generated from the project source code and provides detailed information about each Java component.
 
 ## Project Information
 
@@ -15,6 +15,7 @@ Welcome to the **Microsphere Hibernate ORM** wiki! This documentation is auto-ge
 
 **`io.microsphere.hibernate`**
 
+- 📦 [CompositeInterceptor](io-microsphere-hibernate-CompositeInterceptor) - Class - Since 1.0.0
 - 📦 [DelegatingInterceptor](io-microsphere-hibernate-DelegatingInterceptor) - Class - Since 1.0.0
 
 **`io.microsphere.hibernate.constants`**
