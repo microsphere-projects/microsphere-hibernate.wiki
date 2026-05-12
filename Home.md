@@ -15,7 +15,6 @@ Welcome to the **Microsphere Hibernate** wiki! This documentation is auto-genera
 
 **`io.microsphere.hibernate`**
 
-- 📦 [CompositeInterceptor](io-microsphere-hibernate-CompositeInterceptor) - Class - Since 1.0.0
 - 📦 [DelegatingInterceptor](io-microsphere-hibernate-DelegatingInterceptor) - Class - Since 1.0.0
 
 **`io.microsphere.hibernate.constants`**

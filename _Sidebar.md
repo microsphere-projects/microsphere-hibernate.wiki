@@ -3,7 +3,6 @@
 **hibernate-core**
 
 - [CompositeEntityCallback](io-microsphere-hibernate-entity-CompositeEntityCallback)
-- [CompositeInterceptor](io-microsphere-hibernate-CompositeInterceptor)
 - [DelegatingInterceptor](io-microsphere-hibernate-DelegatingInterceptor)
 - [EntittyCallbackIntegrator](io-microsphere-hibernate-entity-EntittyCallbackIntegrator)
 - [EntityCallback](io-microsphere-hibernate-entity-EntityCallback)
