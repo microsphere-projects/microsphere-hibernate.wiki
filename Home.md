@@ -22,6 +22,13 @@ Welcome to the **Microsphere Hibernate** wiki! This documentation is auto-genera
 
 - 🔌 [PropertyConstants](io-microsphere-hibernate-constants-PropertyConstants) - Interface - Since 1.0.0
 
+**`io.microsphere.hibernate.entity`**
+
+- 📦 [EntittyCallbackIntegrator](io-microsphere-hibernate-entity-EntittyCallbackIntegrator) - Class - Since 1.0.0
+- 🔌 [EntityCallback](io-microsphere-hibernate-entity-EntityCallback) - Interface - Since 1.0.0
+- 📦 [EntityCallbackListener](io-microsphere-hibernate-entity-EntityCallbackListener) - Class - Since 1.0.0
+- 📦 [EntityCallbackListenerDuplicationStrategy](io-microsphere-hibernate-entity-EntityCallbackListenerDuplicationStrategy) - Class - Since 1.0.0
+
 ### microsphere-hibernate-test
 
 **`io.microsphere.hibernate.test`**
@@ -31,7 +38,10 @@ Welcome to the **Microsphere Hibernate** wiki! This documentation is auto-genera
 
 **`io.microsphere.hibernate.test.entity`**
 
-- 📦 [User](io-microsphere-hibernate-test-entity-User) - Class - Since 1.0.0
+- 📦 [Order](io-microsphere-hibernate-test-entity-Order) - Class
+- 📦 [Product](io-microsphere-hibernate-test-entity-Product) - Class
+- 📦 [User](io-microsphere-hibernate-test-entity-User) - Class
+- 📦 [UserProfile](io-microsphere-hibernate-test-entity-UserProfile) - Class
 
 ## Quick Links
 

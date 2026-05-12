@@ -1,24 +1,22 @@
 # User
 
-**Type:** `Class` | **Module:** `microsphere-hibernate-test` | **Package:** `io.microsphere.hibernate.test.entity` | **Since:** `1.0.0`
+**Type:** `Class` | **Module:** `microsphere-hibernate-test` | **Package:** `io.microsphere.hibernate.test.entity`
 
 > **Source:** [`microsphere-hibernate-test/src/main/java/io/microsphere/hibernate/test/entity/User.java`](https://github.com/microsphere-projects/microsphere-hibernate/blob/main/microsphere-hibernate-test/src/main/java/io/microsphere/hibernate/test/entity/User.java)
 
 ## Overview
 
-User Entity
+`User` is a class in the `io.microsphere.hibernate.test.entity` package of the `microsphere-hibernate-test` module.
 
 ### Declaration
 
 ```java
-public class User implements Serializable
+public class User
 ```
-
-**Author:** Mercy
 
 ## Version Information
 
-- **Introduced in:** `1.0.0`
+- **Introduced in:** `0.2.0-SNAPSHOT` (current)
 - **Current Project Version:** `0.2.0-SNAPSHOT`
 
 ## Version Compatibility
@@ -59,10 +57,15 @@ import io.microsphere.hibernate.test.entity.User;
 
 | Method | Description |
 |--------|-------------|
+| `addOrder` |  |
 | `getId` |  |
 | `setId` |  |
 | `getName` |  |
 | `setName` |  |
+| `getProfile` |  |
+| `setProfile` |  |
+| `getOrders` |  |
+| `setOrders` |  |
 
 ---
 
