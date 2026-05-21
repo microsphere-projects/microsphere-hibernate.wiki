@@ -8,6 +8,18 @@
 
 Composite `EntityCallback`
 
+### Example Usage
+<pre>`EntityCallback loggingCallback = new LoggingEntityCallback();
+  EntityCallback auditCallback = new AuditEntityCallback();
+  List callbacks = Arrays.asList(loggingCallback, auditCallback);
+  CompositeEntityCallback composite = new CompositeEntityCallback(callbacks);
+
+  // The composite will invoke both callbacks in order
+  composite.onPersist(myEntity, "MyEntity");
+  composite.onLoad(entityId, "MyEntity", myEntity, LockMode.NONE,
+                   false, null, null, LoadType.GET);
+`</pre>
+
 ### Declaration
 
 ```java
@@ -30,6 +42,20 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+EntityCallback loggingCallback = new LoggingEntityCallback();
+  EntityCallback auditCallback = new AuditEntityCallback();
+  List<EntityCallback> callbacks = Arrays.asList(loggingCallback, auditCallback);
+  CompositeEntityCallback composite = new CompositeEntityCallback(callbacks);
+
+  // The composite will invoke both callbacks in order
+  composite.onPersist(myEntity, "MyEntity");
+  composite.onLoad(entityId, "MyEntity", myEntity, LockMode.NONE,
+                   false, null, null, LoadType.GET);
+```
 
 ## Usage
 

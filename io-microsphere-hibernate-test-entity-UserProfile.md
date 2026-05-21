@@ -1,12 +1,27 @@
 # UserProfile
 
-**Type:** `Class` | **Module:** `microsphere-hibernate-test` | **Package:** `io.microsphere.hibernate.test.entity`
+**Type:** `Class` | **Module:** `microsphere-hibernate-test` | **Package:** `io.microsphere.hibernate.test.entity` | **Since:** `1.0.0`
 
 > **Source:** [`microsphere-hibernate-test/src/main/java/io/microsphere/hibernate/test/entity/UserProfile.java`](https://github.com/microsphere-projects/microsphere-hibernate/blob/main/microsphere-hibernate-test/src/main/java/io/microsphere/hibernate/test/entity/UserProfile.java)
 
 ## Overview
 
-`UserProfile` is a class in the `io.microsphere.hibernate.test.entity` package of the `microsphere-hibernate-test` module.
+JPA entity representing a user's profile, mapped to the `t_user_profile` table.
+Holds additional personal information (e.g. ID card number) for a `User`.
+
+### Example Usage
+<pre>`User user = new User();
+  user.setName("Tom");
+
+  UserProfile profile = new UserProfile();
+  profile.setIdCard("ID123456");
+  profile.setUser(user);
+  user.setProfile(profile);
+
+  // Persisting the user will cascade to the profile
+  session.persist(user);
+  UserProfile loaded = session.get(UserProfile.class, profile.getId());
+`</pre>
 
 ### Declaration
 
@@ -14,9 +29,11 @@
 public class UserProfile
 ```
 
+**Author:** Mercy
+
 ## Version Information
 
-- **Introduced in:** `0.2.1-SNAPSHOT` (current)
+- **Introduced in:** `1.0.0`
 - **Current Project Version:** `0.2.1-SNAPSHOT`
 
 ## Version Compatibility
@@ -28,6 +45,22 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+User user = new User();
+  user.setName("Tom");
+
+  UserProfile profile = new UserProfile();
+  profile.setIdCard("ID123456");
+  profile.setUser(user);
+  user.setProfile(profile);
+
+  // Persisting the user will cascade to the profile
+  session.persist(user);
+  UserProfile loaded = session.get(UserProfile.class, profile.getId());
+```
 
 ## Usage
 
@@ -57,12 +90,34 @@ import io.microsphere.hibernate.test.entity.UserProfile;
 
 | Method | Description |
 |--------|-------------|
-| `getId` |  |
-| `setId` |  |
-| `getIdCard` |  |
-| `setIdCard` |  |
-| `getUser` |  |
-| `setUser` |  |
+| `getId` | Returns the surrogate primary key of this user profile. |
+| `setId` | Sets the surrogate primary key of this user profile. |
+| `getIdCard` | Returns the ID card number stored in this profile. |
+| `setIdCard` | Sets the ID card number for this profile. |
+| `getUser` | Returns the `User` that owns this profile. |
+| `setUser` | Sets the `User` that owns this profile. |
+
+### Method Details
+
+#### `getId`
+
+```java
+public Long getId()
+```
+
+Returns the surrogate primary key of this user profile.
+
+#### `setId`
+
+```java
+public void setId(Long id)
+```
+
+Sets the surrogate primary key of this user profile.
+
+## See Also
+
+- `User`
 
 ---
 

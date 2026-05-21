@@ -8,6 +8,11 @@
 
 Abstract Hibernate Test
 
+### Example Usage
+<pre>{@code
+  // Extend AbstractHibernateTest to write integration tests with a Hibernate SessionFactory
+  class MyHibernateTest extends AbstractHibernateTest {
+
 ### Declaration
 
 ```java
@@ -30,6 +35,30 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Extend AbstractHibernateTest to write integration tests with a Hibernate SessionFactory
+  class MyHibernateTest extends AbstractHibernateTest {
+
+      @Override
+      protected Configuration buildConfiguration() {
+          return new Configuration()
+              .addAnnotatedClass(User.class)
+              .setProperty("hibernate.connection.url", "jdbc:h2:mem:testdb");
+      }
+
+      @Test
+      void testPersist() {
+          User user = new User();
+          user.setName("Alice");
+          Transaction tx = session.beginTransaction();
+          session.persist(user);
+          tx.commit();
+      }
+  }
+```
 
 ## Usage
 

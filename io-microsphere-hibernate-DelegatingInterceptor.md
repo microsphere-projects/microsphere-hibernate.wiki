@@ -8,6 +8,11 @@
 
 Delegating `Interceptor`
 
+### Example Usage
+<pre>{@code
+  // Wrap a custom Interceptor to extend it
+  Interceptor myInterceptor = new EmptyInterceptor() {
+
 ### Declaration
 
 ```java
@@ -30,6 +35,24 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Wrap a custom Interceptor to extend it
+  Interceptor myInterceptor = new EmptyInterceptor() {
+      @Override
+      public boolean onLoad(Object entity, Object id, Object[] state,
+                            String[] propertyNames, Type[] types) {
+          System.out.println("Loading entity: " + entity);
+          return false;
+      }
+  };
+  DelegatingInterceptor interceptor = new DelegatingInterceptor(myInterceptor);
+
+  // Pass null to fall back to EmptyInterceptor.INSTANCE
+  DelegatingInterceptor defaultInterceptor = new DelegatingInterceptor(null);
+```
 
 ## Usage
 
@@ -59,26 +82,101 @@ import io.microsphere.hibernate.DelegatingInterceptor;
 
 | Method | Description |
 |--------|-------------|
-| `onLoad` |  |
-| `onLoad` |  |
+| `onLoad` | Creates a new `DelegatingInterceptor` wrapping the given delegate. |
 | `onPersist` |  |
 | `onRemove` |  |
 | `onFlushDirty` |  |
-| `onFlushDirty` |  |
-| `onSave` |  |
-| `onSave` |  |
+| `onFlushDirty` | Called when a dirty entity is detected during flush; delegates to the wrapped `Interceptor`. |
+| `onSave` | Called when an entity is saved; delegates to the wrapped `Interceptor`. |
+| `onSave` | Called when an entity is saved; delegates to the wrapped `Interceptor`. |
+| `onDelete` | Called when an entity is deleted; delegates to the wrapped `Interceptor`. |
 | `onDelete` |  |
-| `onDelete` |  |
+| `onCollectionRecreate` | Called when a collection is recreated; delegates to the wrapped `Interceptor`. |
 | `onCollectionRecreate` |  |
-| `onCollectionRecreate` |  |
+| `onCollectionRemove` | Called when a collection is removed; delegates to the wrapped `Interceptor`. |
 | `onCollectionRemove` |  |
-| `onCollectionRemove` |  |
-| `onCollectionUpdate` |  |
+| `onCollectionUpdate` | Called when a collection is updated; delegates to the wrapped `Interceptor`. |
 | `onCollectionUpdate` |  |
 | `preFlush` |  |
 | `postFlush` |  |
 | `isTransient` |  |
+| `findDirty` | Finds dirty properties of the given entity; delegates to the wrapped `Interceptor`. |
 | `findDirty` |  |
+
+### Method Details
+
+#### `onLoad`
+
+```java
+public boolean onLoad(Object entity, Serializable id, Object[] state, String[] propertyNames, Type[] types)
+```
+
+Creates a new `DelegatingInterceptor` wrapping the given delegate.
+If `delegate` is `null`, `org.hibernate.internal.EmptyInterceptor#INSTANCE` is used.
+
+#### `onFlushDirty`
+
+```java
+public boolean onFlushDirty(Object entity, Serializable id, Object[] currentState, Object[] previousState, String[] propertyNames, Type[] types)
+```
+
+Called when a dirty entity is detected during flush; delegates to the wrapped `Interceptor`.
+
+#### `onSave`
+
+```java
+public boolean onSave(Object entity, Serializable id, Object[] state, String[] propertyNames, Type[] types)
+```
+
+Called when an entity is saved; delegates to the wrapped `Interceptor`.
+
+#### `onSave`
+
+```java
+public boolean onSave(Object entity, Object id, Object[] state, String[] propertyNames, Type[] types)
+```
+
+Called when an entity is saved; delegates to the wrapped `Interceptor`.
+
+#### `onDelete`
+
+```java
+public void onDelete(Object entity, Serializable id, Object[] state, String[] propertyNames, Type[] types)
+```
+
+Called when an entity is deleted; delegates to the wrapped `Interceptor`.
+
+#### `onCollectionRecreate`
+
+```java
+public void onCollectionRecreate(Object collection, Serializable key)
+```
+
+Called when a collection is recreated; delegates to the wrapped `Interceptor`.
+
+#### `onCollectionRemove`
+
+```java
+public void onCollectionRemove(Object collection, Serializable key)
+```
+
+Called when a collection is removed; delegates to the wrapped `Interceptor`.
+
+#### `onCollectionUpdate`
+
+```java
+public void onCollectionUpdate(Object collection, Serializable key)
+```
+
+Called when a collection is updated; delegates to the wrapped `Interceptor`.
+
+#### `findDirty`
+
+```java
+public int[] findDirty(Object entity, Serializable id, Object[] currentState, Object[] previousState, String[] propertyNames, Type[] types)
+```
+
+Finds dirty properties of the given entity; delegates to the wrapped `Interceptor`.
 
 ## See Also
 

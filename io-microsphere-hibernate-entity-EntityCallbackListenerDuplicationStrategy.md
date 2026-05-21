@@ -8,6 +8,17 @@
 
 `DuplicationStrategy` class for `EntityCallbackListener`
 
+### Example Usage
+<pre>`// Used internally by EntittyCallbackIntegrator to prevent duplicate listener registration
+  EntityCallbackListenerDuplicationStrategy strategy = new EntityCallbackListenerDuplicationStrategy();
+
+  EntityCallbackListener listener1 = new EntityCallbackListener();
+  EntityCallbackListener listener2 = new EntityCallbackListener();
+  boolean match = strategy.areMatch(listener1, listener2); // true — same class
+
+  DuplicationStrategy.Action action = strategy.getAction(); // KEEP_ORIGINAL
+`</pre>
+
 ### Declaration
 
 ```java
@@ -30,6 +41,19 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Used internally by EntittyCallbackIntegrator to prevent duplicate listener registration
+  EntityCallbackListenerDuplicationStrategy strategy = new EntityCallbackListenerDuplicationStrategy();
+
+  EntityCallbackListener listener1 = new EntityCallbackListener();
+  EntityCallbackListener listener2 = new EntityCallbackListener();
+  boolean match = strategy.areMatch(listener1, listener2); // true — same class
+
+  DuplicationStrategy.Action action = strategy.getAction(); // KEEP_ORIGINAL
+```
 
 ## Usage
 
@@ -59,8 +83,28 @@ import io.microsphere.hibernate.entity.EntityCallbackListenerDuplicationStrategy
 
 | Method | Description |
 |--------|-------------|
-| `areMatch` |  |
-| `getAction` |  |
+| `areMatch` | Returns `true` if both `listener` and `original` are instances of |
+| `getAction` | Returns `org.hibernate.event.service.spi.DuplicationStrategy.Action#KEEP_ORIGINAL`, |
+
+### Method Details
+
+#### `areMatch`
+
+```java
+public boolean areMatch(Object listener, Object original)
+```
+
+Returns `true` if both `listener` and `original` are instances of
+`EntityCallbackListener`, preventing duplicate registrations.
+
+#### `getAction`
+
+```java
+public Action getAction()
+```
+
+Returns `org.hibernate.event.service.spi.DuplicationStrategy.Action#KEEP_ORIGINAL`,
+meaning the first registered `EntityCallbackListener` is retained when a duplicate is detected.
 
 ## See Also
 

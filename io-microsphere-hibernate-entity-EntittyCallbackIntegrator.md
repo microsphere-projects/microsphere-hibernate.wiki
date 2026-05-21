@@ -8,6 +8,24 @@
 
 Hibernate `Integrator` for `EntityCallback`
 
+### Example Usage
+<pre>`// Register via META-INF/services/org.hibernate.integrator.spi.Integrator
+  // (file content: io.microsphere.hibernate.entity.EntittyCallbackIntegrator)
+
+  // Or register programmatically when building the SessionFactory:
+  Configuration configuration = new Configuration()
+      .addAnnotatedClass(User.class);
+  SessionFactory sessionFactory = configuration
+      .buildSessionFactory(
+          new StandardServiceRegistryBuilder()
+              .applySettings(configuration.getProperties())
+              .build()
+      );
+
+  // Once active, all EntityCallback implementations loaded via ServiceLoader
+  // are notified for Hibernate events (load, persist, delete, merge, etc.)
+`</pre>
+
 ### Declaration
 
 ```java
@@ -30,6 +48,26 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Register via META-INF/services/org.hibernate.integrator.spi.Integrator
+  // (file content: io.microsphere.hibernate.entity.EntittyCallbackIntegrator)
+
+  // Or register programmatically when building the SessionFactory:
+  Configuration configuration = new Configuration()
+      .addAnnotatedClass(User.class);
+  SessionFactory sessionFactory = configuration
+      .buildSessionFactory(
+          new StandardServiceRegistryBuilder()
+              .applySettings(configuration.getProperties())
+              .build()
+      );
+
+  // Once active, all EntityCallback implementations loaded via ServiceLoader
+  // are notified for Hibernate events (load, persist, delete, merge, etc.)
+```
 
 ## Usage
 
@@ -59,9 +97,29 @@ import io.microsphere.hibernate.entity.EntittyCallbackIntegrator;
 
 | Method | Description |
 |--------|-------------|
+| `integrate` | Registers the `EntityCallbackListener` for all supported Hibernate event types |
 | `integrate` |  |
-| `integrate` |  |
-| `disintegrate` |  |
+| `disintegrate` | Removes previously registered `EntityCallbackListener` listeners from the session factory. |
+
+### Method Details
+
+#### `integrate`
+
+```java
+public void integrate(Metadata metadata, SessionFactoryImplementor sessionFactory, SessionFactoryServiceRegistry serviceRegistry)
+```
+
+Registers the `EntityCallbackListener` for all supported Hibernate event types
+on the given `SessionFactoryImplementor`.
+
+#### `disintegrate`
+
+```java
+public void disintegrate(SessionFactoryImplementor sessionFactory, SessionFactoryServiceRegistry serviceRegistry)
+```
+
+Removes previously registered `EntityCallbackListener` listeners from the session factory.
+This implementation is a no-op; all cleanup is handled by the session factory shutdown.
 
 ## See Also
 

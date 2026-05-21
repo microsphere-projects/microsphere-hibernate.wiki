@@ -9,6 +9,12 @@
 The lifecycle callback interface for entity.
 The implementation class will be loaded by `ServiceLoader Java Services Loader`.
 
+### Example Usage
+<pre>{@code
+  // Implement a custom EntityCallback registered via
+  // META-INF/services/io.microsphere.hibernate.entity.EntityCallback
+  public class LoggingEntityCallback implements EntityCallback {
+
 ### Declaration
 
 ```java
@@ -31,6 +37,33 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Implement a custom EntityCallback registered via
+  // META-INF/services/io.microsphere.hibernate.entity.EntityCallback
+  public class LoggingEntityCallback implements EntityCallback {
+
+      @Override
+      public void onPersist(Object entity, String entityName) {
+          System.out.println("Persisting: " + entityName + " -> " + entity);
+      }
+
+      @Override
+      public void onLoad(Object id, String entityClassName, Object entity,
+                         LockMode lockMode, boolean isAssociationFetch,
+                         Object result, Boolean readOnly, LoadType loadType) {
+          System.out.println("Loading: " + entityClassName + " id=" + id);
+      }
+
+      @Override
+      public void onPreDelete(Object entity, Object id, Object[] state,
+                              String[] propertyNames, Type[] types) {
+          System.out.println("About to delete: " + entity);
+      }
+  }
+```
 
 ## Usage
 

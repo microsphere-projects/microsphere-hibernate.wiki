@@ -41,10 +41,10 @@ Welcome to the **Microsphere Hibernate** wiki! This documentation is auto-genera
 
 **`io.microsphere.hibernate.test.entity`**
 
-- 📦 [Order](io-microsphere-hibernate-test-entity-Order) - Class
-- 📦 [Product](io-microsphere-hibernate-test-entity-Product) - Class
-- 📦 [User](io-microsphere-hibernate-test-entity-User) - Class
-- 📦 [UserProfile](io-microsphere-hibernate-test-entity-UserProfile) - Class
+- 📦 [Order](io-microsphere-hibernate-test-entity-Order) - Class - Since 1.0.0
+- 📦 [Product](io-microsphere-hibernate-test-entity-Product) - Class - Since 1.0.0
+- 📦 [User](io-microsphere-hibernate-test-entity-User) - Class - Since 1.0.0
+- 📦 [UserProfile](io-microsphere-hibernate-test-entity-UserProfile) - Class - Since 1.0.0
 
 ## Quick Links
 

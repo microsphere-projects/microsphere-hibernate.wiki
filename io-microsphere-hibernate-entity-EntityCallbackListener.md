@@ -8,6 +8,18 @@
 
 The listener class for `EntityCallback`
 
+### Example Usage
+<pre>`// Default constructor loads EntityCallback implementations via ServiceLoader
+  EntityCallbackListener listener = new EntityCallbackListener();
+
+  // Or supply callbacks directly (useful in tests)
+  List callbacks = Arrays.asList(new LoggingEntityCallback());
+  EntityCallbackListener listener = new EntityCallbackListener(callbacks);
+
+  // The listener is registered by `EntittyCallbackIntegrator` on SessionFactory startup;
+  // it translates Hibernate events into EntityCallback invocations automatically.
+`</pre>
+
 ### Declaration
 
 ```java
@@ -30,6 +42,20 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Default constructor loads EntityCallback implementations via ServiceLoader
+  EntityCallbackListener listener = new EntityCallbackListener();
+
+  // Or supply callbacks directly (useful in tests)
+  List<EntityCallback> callbacks = Arrays.asList(new LoggingEntityCallback());
+  EntityCallbackListener listener = new EntityCallbackListener(callbacks);
+
+  // The listener is registered by {@link EntittyCallbackIntegrator} on SessionFactory startup;
+  // it translates Hibernate events into EntityCallback invocations automatically.
+```
 
 ## Usage
 

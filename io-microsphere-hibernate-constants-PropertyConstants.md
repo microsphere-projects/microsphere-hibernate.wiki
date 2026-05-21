@@ -8,6 +8,19 @@
 
 The interface to declare the property constants of Microsphere Hibernate
 
+### Example Usage
+<pre>`// Enable Microsphere Hibernate via system property
+  System.setProperty(MICROSPHERE_HIBERNATE_ENABLED_PROPERTY_NAME, "true");
+
+  // Read the enabled flag
+  boolean enabled = Boolean.parseBoolean(
+      System.getProperty(MICROSPHERE_HIBERNATE_ENABLED_PROPERTY_NAME,
+                         DEFAULT_MICROSPHERE_HIBERNATE_ENABLED_PROPERTY_VALUE));
+
+  // Use the property name prefix to build custom property names
+  String customProperty = MICROSPHERE_HIBERNATE_PROPERTY_NAME_PREFIX + "myFeature.enabled";
+`</pre>
+
 ### Declaration
 
 ```java
@@ -30,6 +43,21 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Enable Microsphere Hibernate via system property
+  System.setProperty(MICROSPHERE_HIBERNATE_ENABLED_PROPERTY_NAME, "true");
+
+  // Read the enabled flag
+  boolean enabled = Boolean.parseBoolean(
+      System.getProperty(MICROSPHERE_HIBERNATE_ENABLED_PROPERTY_NAME,
+                         DEFAULT_MICROSPHERE_HIBERNATE_ENABLED_PROPERTY_VALUE));
+
+  // Use the property name prefix to build custom property names
+  String customProperty = MICROSPHERE_HIBERNATE_PROPERTY_NAME_PREFIX + "myFeature.enabled";
+```
 
 ## Usage
 

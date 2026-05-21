@@ -8,6 +8,11 @@
 
 Abstract Hibernate Test for H2 Database
 
+### Example Usage
+<pre>{@code
+  // Extend to write Hibernate integration tests backed by an in-memory H2 database
+  class MyEntityTest extends AbstractHibernateH2Test {
+
 ### Declaration
 
 ```java
@@ -30,6 +35,31 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Extend to write Hibernate integration tests backed by an in-memory H2 database
+  class MyEntityTest extends AbstractHibernateH2Test {
+
+      @Test
+      void testPersistAndGet() {
+          doInTransaction(() -> {
+              session.persist(user);
+              User found = session.get(User.class, user.getId());
+              assertEquals(user, found);
+          });
+      }
+
+      // Override createUser() to provide a custom User graph for tests
+      @Override
+      protected User createUser() {
+          User user = new User();
+          user.setName("Alice");
+          return user;
+      }
+  }
+```
 
 ## Usage
 
