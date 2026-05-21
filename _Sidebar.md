@@ -14,6 +14,9 @@
 
 - [AbstractHibernateH2Test](io-microsphere-hibernate-test-AbstractHibernateH2Test)
 - [AbstractHibernateTest](io-microsphere-hibernate-test-AbstractHibernateTest)
+- [HibernateExtension](io-microsphere-hibernate-test-HibernateExtension)
+- [HibernateRuntime](io-microsphere-hibernate-test-HibernateRuntime)
+- [HibernateTest](io-microsphere-hibernate-test-HibernateTest)
 - [Order](io-microsphere-hibernate-test-entity-Order)
 - [Product](io-microsphere-hibernate-test-entity-Product)
 - [User](io-microsphere-hibernate-test-entity-User)

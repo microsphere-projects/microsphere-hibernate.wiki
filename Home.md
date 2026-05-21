@@ -4,7 +4,7 @@ Welcome to the **Microsphere Hibernate** wiki! This documentation is auto-genera
 
 ## Project Information
 
-- **Current Version:** `0.2.0-SNAPSHOT`
+- **Current Version:** `0.2.1-SNAPSHOT`
 - **Java Compatibility:** Java 17, Java 21, Java 25
 - **License:** Apache License 2.0
 - **Repository:** [microsphere-projects/microsphere-hibernate](https://github.com/microsphere-projects/microsphere-hibernate)
@@ -35,6 +35,9 @@ Welcome to the **Microsphere Hibernate** wiki! This documentation is auto-genera
 
 - 📦 [AbstractHibernateH2Test](io-microsphere-hibernate-test-AbstractHibernateH2Test) - Class - Since 1.0.0
 - 📦 [AbstractHibernateTest](io-microsphere-hibernate-test-AbstractHibernateTest) - Class - Since 1.0.0
+- 📦 [HibernateExtension](io-microsphere-hibernate-test-HibernateExtension) - Class - Since 1.0.0
+- 🏷️ [HibernateRuntime](io-microsphere-hibernate-test-HibernateRuntime) - Annotation - Since 1.0.0
+- 🏷️ [HibernateTest](io-microsphere-hibernate-test-HibernateTest) - Annotation - Since 1.0.0
 
 **`io.microsphere.hibernate.test.entity`**
 
