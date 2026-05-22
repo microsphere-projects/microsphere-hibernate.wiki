@@ -125,8 +125,6 @@ import io.microsphere.hibernate.entity.EntityCallbackListener;
 - `PostUpdateEventListener`
 - `PreInsertEventListener`
 - `PostInsertEventListener`
-- `PreUpsertEventListener`
-- `PostUpsertEventListener`
 - `PreCollectionRecreateEventListener`
 - `PostCollectionRecreateEventListener`
 - `PreCollectionRemoveEventListener`

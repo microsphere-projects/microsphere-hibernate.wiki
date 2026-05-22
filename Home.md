@@ -13,10 +13,6 @@ Welcome to the **Microsphere Hibernate** wiki! This documentation is auto-genera
 
 ### microsphere-hibernate-core
 
-**`io.microsphere.hibernate`**
-
-- 📦 [DelegatingInterceptor](io-microsphere-hibernate-DelegatingInterceptor) - Class - Since 1.0.0
-
 **`io.microsphere.hibernate.constants`**
 
 - 🔌 [PropertyConstants](io-microsphere-hibernate-constants-PropertyConstants) - Interface - Since 1.0.0
